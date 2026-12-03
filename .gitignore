@@ -11,3 +11,5 @@ keystore.properties
 # Internal planning, protocol notes and analysis stay private.
 docs/
 art/
+
+release-keystore/
