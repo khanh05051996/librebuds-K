@@ -47,12 +47,15 @@
 - **Lịch sử phiên bản**:
   - `v0.1.0`: Thêm profile FreeBuds SE 3 (Beige), artwork/animation riêng, tối ưu HyperOS 3 / Android 16 và workflow release.
   - `v0.1.1`: Tự khôi phục BLE scan trong `BudsService`, kiểm tra live AppOp `10021`, mở rộng đầy đủ tính năng SE 3 và tối ưu QS Tile/Panel.
+  - `v0.1.2`: Cấu hình ký APK cố định (release signing qua GitHub Actions Secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) để các bản cập nhật sau cài đè trực tiếp không cần gỡ app.
 
-## 4. Checklist khi có thiết bị thật (Next Steps)
-1. Tải APK mới nhất từ [Releases](https://github.com/khanh05051996/librebuds-K/releases) và cài lên Xiaomi 15T.
-2. Cấp đủ quyền trong Settings của app & HyperOS: **Autostart**, **Background pop-up windows**, **Battery → No restrictions**, **Display over other apps**, và **Companion Device**.
-3. Kết nối FreeBuds SE 3, mở nắp hộp và xuất **Diagnostics** (hoặc xem `Last beacon` trong Settings / log ADB) để lấy `modelId` (6 ký tự hex) và `productId` (4 ký tự) chính xác bổ sung vào `profiles/freebuds-se-3.json`.
-4. Kiểm thử từng tính năng (Pin, Cử chỉ, EQ, Low Latency, Find Earbuds) và cập nhật ngày `verified` trong `profiles/freebuds-se-3.json`.
+## 4. Tiến độ & Checklist khi có thiết bị thật
+- [x] Tạo profile `freebuds-se-3.json` & bộ vector/animation riêng màu Beige.
+- [x] Tối ưu Xiaomi 15T (HyperOS 3 / Android 16): quyền nền, BLE scan recovery, Island/Card cutout & QS Tile/Panel.
+- [x] Thiết lập GitHub Actions build & ký APK release cố định (`v0.1.2`).
+- [ ] Cài `librebuds-v0.1.2.apk` lên Xiaomi 15T (gỡ bản debug cũ 1 lần nếu có) và cấp đủ quyền HyperOS: **Autostart**, **Background pop-up windows**, **Battery → No restrictions**, **Display over other apps**, và **Companion Device**.
+- [ ] Kết nối FreeBuds SE 3, mở nắp hộp và xuất **Diagnostics** (hoặc xem `Last beacon` trong Settings / log ADB) để lấy `modelId` (6 ký tự hex) và `productId` (4 ký tự) chính xác bổ sung vào `profiles/freebuds-se-3.json`.
+- [ ] Kiểm thử từng tính năng (Pin, Cử chỉ, EQ, Low Latency, Find Earbuds) và cập nhật ngày `verified` trong `profiles/freebuds-se-3.json`.
 
 ---
 
