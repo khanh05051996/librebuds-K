@@ -253,9 +253,17 @@ class PopupWindow(
             drawable.start()
         } else {
             image.alpha = 0f
-            image.scaleX = 0.92f
-            image.scaleY = 0.92f
-            image.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(350L).start()
+            image.scaleX = 0.85f
+            image.scaleY = 0.85f
+            image.translationY = 48f
+            image.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .translationY(0f)
+                .setDuration(500L)
+                .setInterpolator(android.view.animation.OvershootInterpolator(0.8f))
+                .start()
         }
     }
 

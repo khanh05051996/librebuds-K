@@ -54,6 +54,7 @@
   - `v0.1.6`: Sửa lỗi Card popup bị chặn trong 60 giây khi đóng/mở nắp hộp liên tục (`PopupPresenter.isCardOpen`).
   - `v0.1.7`: Thay hình minh họa Card popup FreeBuds SE 3 (Beige) bằng ảnh render 3D chuyên nghiệp, đồng bộ nền tối `#1C1C1E` và hiệu ứng fade-in/scale mượt mà.
   - `v0.1.8`: Cập nhật ảnh render Card popup FreeBuds SE 3 (Beige) chuẩn xác theo ảnh sản phẩm thật (hộp da vân + viền kim loại champagne gold + tai nghe L/R).
+  - `v0.1.9`: Sửa lỗi mất dòng % pin khi xoay ngang màn hình (`values-land/dimens.xml`) và nâng cấp hiệu ứng trồi lên (slide-up + overshoot) cho ảnh sản phẩm trên Card.
 
 ## 4. Tiến độ & Checklist khi có thiết bị thật
 - [x] Tạo profile `freebuds-se-3.json` & bộ vector/animation riêng màu Beige.

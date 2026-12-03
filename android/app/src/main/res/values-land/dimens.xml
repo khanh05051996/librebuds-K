@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compact art height in landscape so the battery row stays visible on screen. -->
+    <dimen name="popup_art_height">100dp</dimen>
+</resources>
