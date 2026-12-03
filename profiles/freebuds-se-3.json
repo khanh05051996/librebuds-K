@@ -2,8 +2,12 @@
   "id": "freebuds-se-3",
   "name": "FreeBuds SE 3",
   "match": {
-    "sku": [],
-    "modelId": [],
+    "sku": [
+      "BTFT0016"
+    ],
+    "modelId": [
+      "00015B"
+    ],
     "productId": [],
     "btName": [
       "HUAWEI FreeBuds SE 3",
@@ -13,10 +17,10 @@
   "art": "stem",
   "capabilities": {
     "battery": {
-      "verified": null
+      "verified": "2026-12-03"
     },
     "gestures": {
-      "verified": null,
+      "verified": "2026-12-03",
       "doubleTap": {
         "inCall": true,
         "options": {
@@ -40,7 +44,7 @@
       }
     },
     "equalizer": {
-      "verified": null,
+      "verified": "2026-12-03",
       "presets": {
         "0": "default",
         "1": "default",
@@ -57,10 +61,10 @@
       "custom": true
     },
     "lowLatency": {
-      "verified": null
+      "verified": "2026-12-03"
     },
     "findEarbuds": {
-      "verified": null
+      "verified": "2026-12-03"
     }
   }
 }

@@ -10,8 +10,8 @@
 ## 2. Các tính năng & tối ưu đã triển khai
 
 ### Hỗ trợ Huawei FreeBuds SE 3 (`profiles/freebuds-se-3.json`)
-- Khớp thiết bị theo `btName`: `HUAWEI FreeBuds SE 3`, `FreeBuds SE 3`.
-- Khai báo đầy đủ nhóm tính năng (để `verified: null` — hiển thị nhãn *Experimental* để dò an toàn cho tới khi test trên tai nghe thật):
+- Khớp thiết bị theo `sku`: `BTFT0016`, `modelId`: `00015B`, `btName`: `HUAWEI FreeBuds SE 3`, `FreeBuds SE 3` (đã xác thực trên phần cứng thật, firmware `1.9.1.203`).
+- Đã xác thực (`verified: 2026-12-03`) đầy đủ các nhóm tính năng:
   - **Pin**: Tai trái, tai phải, hộp sạc.
   - **Cử chỉ cảm ứng (`gestures`)**: Chạm đúp (phát/tạm dừng, bài tiếp, bài trước, trợ lý, tắt; cuộc gọi: nhận/tắt), chạm ba (bài tiếp, bài trước, tắt).
   - **Equalizer (`equalizer`)**: Các preset có sẵn (`Default`, `Bass`, `Treble`, `Voice`) và tối đa 3 Custom EQ 10-band.
@@ -49,14 +49,14 @@
   - `v0.1.1`: Tự khôi phục BLE scan trong `BudsService`, kiểm tra live AppOp `10021`, mở rộng đầy đủ tính năng SE 3 và tối ưu QS Tile/Panel.
   - `v0.1.2`: Cấu hình ký APK cố định (release signing qua GitHub Actions Secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) để các bản cập nhật sau cài đè trực tiếp không cần gỡ app.
   - `v0.1.3`: Hiển thị Card with animation khi tai nghe kết nối (nếu chọn `PopupStyle.CARD` và chưa có beacon popup trước đó) và ẩn icon thông báo nền trên thanh status bar (`IMPORTANCE_MIN`).
+  - `v0.1.4`: Bổ sung `sku: BTFT0016` và `modelId: 00015B` từ phần cứng thật FreeBuds SE 3 (firmware `1.9.1.203`), đánh dấu `verified: 2026-12-03` cho toàn bộ tính năng.
 
 ## 4. Tiến độ & Checklist khi có thiết bị thật
 - [x] Tạo profile `freebuds-se-3.json` & bộ vector/animation riêng màu Beige.
 - [x] Tối ưu Xiaomi 15T (HyperOS 3 / Android 16): quyền nền, BLE scan recovery, Island/Card cutout & QS Tile/Panel.
 - [x] Thiết lập GitHub Actions build & ký APK release cố định (`v0.1.2`).
-- [ ] Cài `librebuds-v0.1.2.apk` lên Xiaomi 15T (gỡ bản debug cũ 1 lần nếu có) và cấp đủ quyền HyperOS: **Autostart**, **Background pop-up windows**, **Battery → No restrictions**, **Display over other apps**, và **Companion Device**.
-- [ ] Kết nối FreeBuds SE 3, mở nắp hộp và xuất **Diagnostics** (hoặc xem `Last beacon` trong Settings / log ADB) để lấy `modelId` (6 ký tự hex) và `productId` (4 ký tự) chính xác bổ sung vào `profiles/freebuds-se-3.json`.
-- [ ] Kiểm thử từng tính năng (Pin, Cử chỉ, EQ, Low Latency, Find Earbuds) và cập nhật ngày `verified` trong `profiles/freebuds-se-3.json`.
+- [x] Cài lên Xiaomi 15T và xuất Diagnostics từ FreeBuds SE 3 thật (`BTFT0016-00015B`, firmware `1.9.1.203`).
+- [x] Bổ sung `sku`, `modelId` và cập nhật `verified: 2026-12-03` cho các tính năng trong `profiles/freebuds-se-3.json`.
 
 ---
 
