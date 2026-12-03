@@ -8,10 +8,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.github.librebuds.BuildConfig
 import io.github.librebuds.R
 import io.github.librebuds.beacon.LastBeacon
+import io.github.librebuds.hyperos.HyperOsSupport
 import io.github.librebuds.popup.PopupStyle
 import io.github.librebuds.ui.components.ListItemOrientation
 import io.github.librebuds.ui.components.StyledList
@@ -116,6 +118,30 @@ fun SettingsScreen(
                         onClick = overlay.request
                     )
                     PermissionHintRow(overlay.hint, onOpenAppInfo)
+                }
+                if (HyperOsSupport.isXiaomiHyperOs()) {
+                    val context = LocalContext.current
+                    val batteryUnrestricted = HyperOsSupport.isBatteryUnrestricted(context)
+                    StyledListItem(
+                        name = stringResource(R.string.hyperos_autostart),
+                        description = stringResource(R.string.hyperos_autostart_description),
+                        orientation = ListItemOrientation.Vertical,
+                        onClick = { HyperOsSupport.openAutostartSettings(context) }
+                    )
+                    StyledListItem(
+                        name = stringResource(R.string.hyperos_bg_popup),
+                        description = stringResource(R.string.hyperos_bg_popup_description),
+                        orientation = ListItemOrientation.Vertical,
+                        onClick = { HyperOsSupport.openBackgroundPopupSettings(context) }
+                    )
+                    StyledListItem(
+                        name = stringResource(R.string.hyperos_battery),
+                        description = stringResource(
+                            if (batteryUnrestricted) R.string.hyperos_battery_unrestricted else R.string.hyperos_battery_restricted
+                        ),
+                        orientation = ListItemOrientation.Vertical,
+                        onClick = { HyperOsSupport.openBatterySettings(context) }
+                    )
                 }
                 if (BuildConfig.DEBUG) {
                     StyledToggle(

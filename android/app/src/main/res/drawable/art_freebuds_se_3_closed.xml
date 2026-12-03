@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HUAWEI FreeBuds SE 3 (Beige) case closed (start frame of avd_freebuds_se_3_open). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Case interior cavity, visible once the lid opens. -->
+    <path
+        android:name="cavity"
+        android:fillColor="#B8A382"
+        android:pathData="M37,59H83A3,3 0,0 1 86,62V64H34V62A3,3 0,0 1 37,59Z" />
+    <!-- Semi-in-ear beige earbuds with champagne-gold accents, clipped above the rim. -->
+    <group android:name="buds_window">
+        <clip-path android:pathData="M0,0H108V64H0Z" />
+        <group android:name="buds">
+            <!-- Left bud body -->
+            <path
+                android:fillColor="#F4ECE0"
+                android:strokeColor="#C9B18A"
+                android:strokeWidth="1"
+                android:pathData="M40,56A7,7 0,1 1 54,56A7,7 0,1 1 40,56ZM50,52.5A3.2,3.2 0,1 1 56.4,52.5A3.2,3.2 0,1 1 50,52.5ZM43.5,57H43.5A2.5,2.5 0,0 1 46,59.5V75.5A2.5,2.5 0,0 1 43.5,78H43.5A2.5,2.5 0,0 1 41,75.5V59.5A2.5,2.5 0,0 1 43.5,57Z" />
+            <!-- Left bud speaker mesh -->
+            <path
+                android:fillColor="#8C7B65"
+                android:pathData="M51.5,52.5A1.2,1.2 0,1 1 53.9,52.5A1.2,1.2 0,1 1 51.5,52.5Z" />
+            <!-- Right bud body -->
+            <path
+                android:fillColor="#F4ECE0"
+                android:strokeColor="#C9B18A"
+                android:strokeWidth="1"
+                android:pathData="M66,56A7,7 0,1 1 80,56A7,7 0,1 1 66,56ZM63.6,52.5A3.2,3.2 0,1 1 70,52.5A3.2,3.2 0,1 1 63.6,52.5ZM76.5,57H76.5A2.5,2.5 0,0 1 79,59.5V75.5A2.5,2.5 0,0 1 76.5,78H76.5A2.5,2.5 0,0 1 74,75.5V59.5A2.5,2.5 0,0 1 76.5,57Z" />
+            <!-- Right bud speaker mesh -->
+            <path
+                android:fillColor="#8C7B65"
+                android:pathData="M66.1,52.5A1.2,1.2 0,1 1 68.5,52.5A1.2,1.2 0,1 1 66.1,52.5Z" />
+        </group>
+    </group>
+    <!-- Case body (warm beige leather-tone with champagne-gold border and LED indicator). -->
+    <path
+        android:name="body"
+        android:fillColor="#EDE3D2"
+        android:strokeColor="#C9B18A"
+        android:strokeWidth="1.5"
+        android:pathData="M31,65H89A2,2 0,0 1 91,67V81A11,11 0,0 1 80,92H40A11,11 0,0 1 29,81V67A2,2 0,0 1 31,65Z" />
+    <!-- Champagne-gold center accent band -->
+    <path
+        android:fillColor="#C9B18A"
+        android:pathData="M30,65H90V67.2H30Z" />
+    <!-- Status LED indicator -->
+    <path
+        android:fillColor="#52C41A"
+        android:pathData="M58.6,80A1.4,1.4 0,1 1 61.4,80A1.4,1.4 0,1 1 58.6,80Z" />
+    <!-- Lid, hinged at the back-left corner of the rim. -->
+    <group android:name="lid" android:pivotX="29" android:pivotY="64">
+        <path
+            android:fillColor="#F3EBDD"
+            android:strokeColor="#C9B18A"
+            android:strokeWidth="1.5"
+            android:pathData="M40,46H80A11,11 0,0 1 91,57V62A2,2 0,0 1 89,64H31A2,2 0,0 1 29,62V57A11,11 0,0 1 40,46Z" />
+        <path
+            android:fillColor="#C9B18A"
+            android:fillAlpha="0.5"
+            android:pathData="M50,55H70V56.4H50Z" />
+    </group>
+</vector>

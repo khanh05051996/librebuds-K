@@ -16,14 +16,15 @@ private val animations = mapOf(
     "stem" to R.drawable.avd_stem_open,
     "round" to R.drawable.avd_round_open,
     "generic" to R.drawable.avd_generic_open,
+    "freebuds-se-3" to R.drawable.avd_freebuds_se_3_open,
 )
 
 /**
  * Picks the artwork for a profile: its clip from [videos] (profile id to light/dark clip) when it has
- * one, otherwise the vector drawing of its `art` [shape]. Unknown shapes get the generic drawing.
+ * one, otherwise the vector drawing of its [profileId] or `art` [shape]. Unknown shapes get the generic drawing.
  */
 fun artFor(profileId: String, shape: String, videos: Map<String, Pair<Int, Int>> = PopupVideos.clips): PopupArt {
-    val avd = animations[shape] ?: animations.getValue("generic")
+    val avd = animations[profileId] ?: animations[shape] ?: animations.getValue("generic")
     val clip = videos[profileId]
     return if (clip != null) {
         PopupArt(ArtVariant.VIDEO, avd, clip.first, clip.second)

@@ -44,6 +44,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.View
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.AnticipateOvershootInterpolator
@@ -189,9 +190,14 @@ class IslandWindow(private val context: Context) {
         this.type = type
         this.autoCloseMillis = autoCloseMillis
 
-        val displayMetrics = Resources.getSystem().displayMetrics
-        val width = (displayMetrics.widthPixels * 0.95).toInt()
-        screenHeight = displayMetrics.heightPixels
+        val windowMetrics = windowManager.currentWindowMetrics
+        val bounds = windowMetrics.bounds
+        val width = (bounds.width() * 0.95).toInt()
+        screenHeight = bounds.height()
+        val topInset = windowMetrics.windowInsets
+            .getInsetsIgnoringVisibility(WindowInsets.Type.statusBars() or WindowInsets.Type.displayCutout())
+            .top
+        val density = context.resources.displayMetrics.density
 
         val batteryList = host.batteries()
         val batteryText = islandView.findViewById<TextView>(R.id.island_battery_text)
@@ -261,6 +267,9 @@ class IslandWindow(private val context: Context) {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            // Position cleanly below the punch-hole camera / HyperOS status bar.
+            y = topInset + (8 * density).toInt()
         }
 
         islandView.visibility = View.VISIBLE

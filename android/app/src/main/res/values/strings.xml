@@ -226,4 +226,13 @@
     <string name="find_ring">Play sound</string>
     <string name="find_stop">Stop</string>
     <string name="find_warning">Take the earbuds out of your ears first. The sound is loud.</string>
+    <string name="hyperos_section_title">Xiaomi / HyperOS</string>
+    <string name="hyperos_section_description">Allow background popups and autostart so the case-open popup works reliably on HyperOS.</string>
+    <string name="hyperos_autostart">Autostart</string>
+    <string name="hyperos_autostart_description">Enable so LibreBuds wakes up when you open the case</string>
+    <string name="hyperos_bg_popup">Background pop-up windows</string>
+    <string name="hyperos_bg_popup_description">Allow “Display pop-up windows while running in the background”</string>
+    <string name="hyperos_battery">Battery</string>
+    <string name="hyperos_battery_unrestricted">No restrictions</string>
+    <string name="hyperos_battery_restricted">Set to “No restrictions” so HyperOS does not stop LibreBuds</string>
 </resources>

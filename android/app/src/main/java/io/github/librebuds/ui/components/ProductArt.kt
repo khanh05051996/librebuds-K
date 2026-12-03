@@ -74,6 +74,12 @@ object ProductArt {
             thumbnail = R.drawable.thumb_buds_freebuds_pro_4,
             case = R.drawable.battery_case_freebuds_pro_4,
         ),
+        "freebuds-se-3" to ModelArt(
+            left = R.drawable.battery_bud_left_freebuds_se_3,
+            right = R.drawable.battery_bud_right_freebuds_se_3,
+            thumbnail = R.drawable.thumb_buds_freebuds_se_3,
+            case = R.drawable.battery_case_freebuds_se_3,
+        ),
     )
 
     /** One earbud above its battery ring, the same canvas and baseline as [case]. */

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HUAWEI FreeBuds SE 3 (Beige) charging case for battery view. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Case outer shell (warm beige leather-tone with champagne-gold trim) -->
+    <path
+        android:fillColor="#EDE3D2"
+        android:strokeColor="#C9B18A"
+        android:strokeWidth="2"
+        android:pathData="M24,28H72A12,12 0,0 1 84,40V70A12,12 0,0 1 72,82H24A12,12 0,0 1 12,70V40A12,12 0,0 1 24,28Z" />
+    <!-- Top lid highlight -->
+    <path
+        android:fillColor="#F5EFE3"
+        android:pathData="M24,29H72A11,11 0,0 1 83,40V46H13V40A11,11 0,0 1 24,29Z" />
+    <!-- Champagne-gold metallic parting band -->
+    <path
+        android:fillColor="#C9B18A"
+        android:pathData="M12,45.5H84V48.5H12Z" />
+    <!-- Subtle brand bar -->
+    <path
+        android:fillColor="#B8A382"
+        android:fillAlpha="0.6"
+        android:pathData="M38,37H58V38.8H38Z" />
+    <!-- Status LED -->
+    <path
+        android:fillColor="#52C41A"
+        android:pathData="M46,61A2,2 0,1 1 50,61A2,2 0,1 1 46,61Z" />
+</vector>

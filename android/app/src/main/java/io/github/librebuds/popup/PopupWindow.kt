@@ -40,6 +40,7 @@ import android.view.MotionEvent
 import android.view.TextureView
 import android.view.View
 import android.view.ViewTreeObserver
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
@@ -83,36 +84,39 @@ class PopupWindow(
     override val profileId: String?
         get() = model?.profileId
 
-    @Suppress("DEPRECATION")
+    private val mWindowManager: WindowManager =
+        this.context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+
     private val mParams: WindowManager.LayoutParams = WindowManager.LayoutParams().apply {
         height = WindowManager.LayoutParams.WRAP_CONTENT
-        val displayMetrics = this@PopupWindow.context.resources.displayMetrics
-        val screenWidthDp = displayMetrics.widthPixels / displayMetrics.density
+        val windowMetrics = mWindowManager.currentWindowMetrics
+        val density = this@PopupWindow.context.resources.displayMetrics.density
+        val screenWidthDp = windowMetrics.bounds.width() / density
+        val navBottomInset = windowMetrics.windowInsets
+            .getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars())
+            .bottom
         width = if (screenWidthDp >= 600) {
-            (400 * displayMetrics.density).toInt()
+            (400 * density).toInt()
         } else {
             WindowManager.LayoutParams.MATCH_PARENT
         }
         type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         format = PixelFormat.TRANSLUCENT
         gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        x = 0
+        y = navBottomInset
         dimAmount = 0.3f
-        flags = WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-            WindowManager.LayoutParams.FLAG_FULLSCREEN or
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+        flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_DIM_BEHIND or
             // The clip plays on a TextureView, which draws nothing without hardware acceleration.
             WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED or
             WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH
     }
 
-    private val mWindowManager: WindowManager
-
     init {
         val layoutInflater = this.context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
         mView = layoutInflater.inflate(R.layout.popup_window, null)
-        mParams.x = 0
-        mParams.y = 0
 
         mView.setOnClickListener {
             close()
@@ -121,14 +125,6 @@ class PopupWindow(
         mView.findViewById<ImageButton>(R.id.close_button).setOnClickListener {
             close()
         }
-
-        @Suppress("DEPRECATION")
-        mView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
-            View.SYSTEM_UI_FLAG_FULLSCREEN or
-            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 
         // A tap on the dimmed area above the card arrives as ACTION_OUTSIDE (FLAG_WATCH_OUTSIDE_TOUCH).
         mView.setOnTouchListener { _, event ->
@@ -139,7 +135,6 @@ class PopupWindow(
                 false
             }
         }
-        mWindowManager = this.context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     }
 
     /** Shows the popup; returns false when the window could not be added (for example, the overlay permission was revoked). */
