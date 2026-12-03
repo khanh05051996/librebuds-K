@@ -148,8 +148,10 @@ class PopupWindow(
                 showArt(art)
 
                 // Off screen until the slide-in starts, so the first frame never shows the card in place.
+                mView.visibility = View.VISIBLE
                 mView.translationY = mView.resources.displayMetrics.heightPixels.toFloat()
                 mView.alpha = 1f
+                mParams.dimAmount = 0.3f
                 mWindowManager.addView(mView, mParams)
                 slideInOnFirstDraw()
 
@@ -370,11 +372,22 @@ class PopupWindow(
             stateCollector?.cancel()
             stateCollector = null
 
-            ObjectAnimator.ofFloat(mView, "translationY", mView.height.toFloat()).apply {
+            val startHeight = mView.height.toFloat()
+            android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
                 duration = SLIDE_IN_MILLIS
                 interpolator = AccelerateInterpolator()
+                addUpdateListener { anim ->
+                    val t = anim.animatedValue as Float
+                    mView.translationY = startHeight * t
+                    mView.alpha = 1f - t
+                    mParams.dimAmount = 0.3f * (1f - t)
+                    if (mView.parent != null) {
+                        runCatching { mWindowManager.updateViewLayout(mView, mParams) }
+                    }
+                }
                 addListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
+                        mView.visibility = View.GONE
                         removeView()
                         isClosing = false
                         onCloseCallback()

@@ -61,6 +61,7 @@
   - `v0.1.13`: Sửa lỗi hiện trùng cả Island và Card khi mở nắp (`BudsService.resolveProfile` nhận diện đúng `freebuds-se-3` ngay từ `CONNECTING`).
   - `v0.1.14`: Thiết kế lại Card popup theo phong cách hoạt hình dễ thương (Kawaii Pastel Pink) với tranh vẽ hộp sạc & tai nghe SE 3 kèm họa tiết hoa/tim/sao lấp lánh, 3 thẻ pin dạng viên thuốc và badge trạng thái hồng phấn.
   - `v0.1.15`: Sửa tranh minh họa SE 3 đúng dáng hộp đứng + tai nghe earbud (không nút cao su) và tự động khớp màu nền Card theo màu nền ảnh để liền mạch không lộ viền.
+  - `v0.1.16`: Sửa lỗi chớp màn hình nhẹ khi popup tắt đi bằng cách làm mờ dần `dimAmount` và `alpha` đồng bộ với hiệu ứng trượt xuống.
 
 ## 4. Tiến độ & Checklist khi có thiết bị thật
 - [x] Tạo profile `freebuds-se-3.json` & bộ vector/animation riêng màu Beige.
