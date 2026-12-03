@@ -239,7 +239,7 @@ class PopupWindow(
 
     private fun showAnimation(slot: FrameLayout, avdRes: Int, tinted: Boolean = true) {
         releasePlayer()
-        matchCardToVideo(null)
+        matchCardToVideo(if (tinted) null else 0xFF1C1C1E.toInt())
         slot.removeAllViews()
         val image = ImageView(context).apply {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
@@ -248,7 +248,15 @@ class PopupWindow(
             setImageResource(avdRes)
         }
         slot.addView(image, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
-        (image.drawable as? Animatable)?.start()
+        val drawable = image.drawable
+        if (drawable is Animatable) {
+            drawable.start()
+        } else {
+            image.alpha = 0f
+            image.scaleX = 0.92f
+            image.scaleY = 0.92f
+            image.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(350L).start()
+        }
     }
 
     /**

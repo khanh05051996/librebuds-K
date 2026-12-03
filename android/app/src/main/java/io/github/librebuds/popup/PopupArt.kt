@@ -23,7 +23,7 @@ private val animations = mapOf(
     "stem" to R.drawable.avd_stem_open,
     "round" to R.drawable.avd_round_open,
     "generic" to R.drawable.avd_generic_open,
-    "freebuds-se-3" to R.drawable.avd_freebuds_se_3_open,
+    "freebuds-se-3" to R.drawable.popup_freebuds_se_3,
 )
 
 /**

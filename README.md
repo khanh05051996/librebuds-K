@@ -52,6 +52,7 @@
   - `v0.1.4`: Bổ sung `sku: BTFT0016` và `modelId: 00015B` từ phần cứng thật FreeBuds SE 3 (firmware `1.9.1.203`), đánh dấu `verified: 2026-12-03` cho toàn bộ tính năng.
   - `v0.1.5`: Sửa hình hộp sạc SE 3 bị nhuộm trắng toàn bộ trên Card (giờ giữ nguyên màu Beige, vẽ lại có chiều sâu), hiển thị pin dạng số lớn + nhãn nhỏ, quét BLE `BALANCED` khi có hardware filter, và ghi lý do hiện/không hiện popup vào Diagnostics.
   - `v0.1.6`: Sửa lỗi Card popup bị chặn trong 60 giây khi đóng/mở nắp hộp liên tục (`PopupPresenter.isCardOpen`).
+  - `v0.1.7`: Thay hình minh họa Card popup FreeBuds SE 3 (Beige) bằng ảnh render 3D chuyên nghiệp, đồng bộ nền tối `#1C1C1E` và hiệu ứng fade-in/scale mượt mà.
 
 ## 4. Tiến độ & Checklist khi có thiết bị thật
 - [x] Tạo profile `freebuds-se-3.json` & bộ vector/animation riêng màu Beige.

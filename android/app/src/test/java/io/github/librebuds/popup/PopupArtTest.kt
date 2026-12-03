@@ -36,7 +36,7 @@ class PopupArtTest {
     @Test
     fun modelWithItsOwnDrawingKeepsItsColours() {
         val own = artFor("freebuds-se-3", "stem", videos)
-        assertEquals(R.drawable.avd_freebuds_se_3_open, own.avdRes)
+        assertEquals(R.drawable.popup_freebuds_se_3, own.avdRes)
         org.junit.Assert.assertFalse(own.tinted)
         // The shape drawings are single-colour and still take the card's text colour.
         org.junit.Assert.assertTrue(artFor("freebuds-pro-2-plus", "stem", videos).tinted)
