@@ -51,6 +51,7 @@
   - `v0.1.3`: Hiển thị Card with animation khi tai nghe kết nối (nếu chọn `PopupStyle.CARD` và chưa có beacon popup trước đó) và ẩn icon thông báo nền trên thanh status bar (`IMPORTANCE_MIN`).
   - `v0.1.4`: Bổ sung `sku: BTFT0016` và `modelId: 00015B` từ phần cứng thật FreeBuds SE 3 (firmware `1.9.1.203`), đánh dấu `verified: 2026-12-03` cho toàn bộ tính năng.
   - `v0.1.5`: Sửa hình hộp sạc SE 3 bị nhuộm trắng toàn bộ trên Card (giờ giữ nguyên màu Beige, vẽ lại có chiều sâu), hiển thị pin dạng số lớn + nhãn nhỏ, quét BLE `BALANCED` khi có hardware filter, và ghi lý do hiện/không hiện popup vào Diagnostics.
+  - `v0.1.6`: Sửa lỗi Card popup bị chặn trong 60 giây khi đóng/mở nắp hộp liên tục (`PopupPresenter.isCardOpen`).
 
 ## 4. Tiến độ & Checklist khi có thiết bị thật
 - [x] Tạo profile `freebuds-se-3.json` & bộ vector/animation riêng màu Beige.

@@ -271,7 +271,7 @@ class BudsService : Service() {
                 if (justConnected) {
                     val wantCard = prefs.popupEnabled && prefs.popupStyle == PopupStyle.CARD
                     val overlayOk = Settings.canDrawOverlays(this@BudsService)
-                    val alreadyShowing = PopupPresenter.isShowing(state.profileId)
+                    val alreadyShowing = PopupPresenter.isCardOpen(state.profileId)
                     event(this@BudsService, "connected: card wanted=$wantCard, overlay=$overlayOk, popup already shown=$alreadyShowing")
                     if (wantCard && overlayOk && !alreadyShowing) showConnectionCard(state)
                 }

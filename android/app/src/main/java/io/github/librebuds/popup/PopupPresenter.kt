@@ -153,6 +153,9 @@ object PopupPresenter {
     fun isShowing(profileId: String): Boolean =
         popupBlocksIsland(current, profileId) || popupRecentlyShown(lastShown, profileId, System.currentTimeMillis())
 
+    /** True only while a popup for [profileId] is currently on screen (ignores the 60s island cooldown). */
+    fun isCardOpen(profileId: String): Boolean = popupBlocksIsland(current, profileId)
+
     /** Closes the popup and its notification fallback, for example when the user turned the popup off. */
     fun dismiss(context: Context) {
         current?.close()
