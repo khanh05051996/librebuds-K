@@ -68,9 +68,7 @@ object BeaconScanner {
             .build()
         val offloaded = adapter.isOffloadedFilteringSupported
         val settings = ScanSettings.Builder()
-            // With hardware filtering the phone only wakes for our beacon, so a denser scan is cheap and
-            // stops a short case-opening burst from falling between LOW_POWER's sparse scan windows.
-            .setScanMode(if (offloaded) ScanSettings.SCAN_MODE_BALANCED else ScanSettings.SCAN_MODE_LOW_POWER)
+            .setScanMode(ScanSettings.SCAN_MODE_LOW_POWER)
             .setCallbackType(scanCallbackType(offloadedFiltering = offloaded, firstMatchExperiment = BuildConfig.DEBUG && FIRST_MATCH_EXPERIMENT))
             .build()
         val intent = pendingIntent(context)

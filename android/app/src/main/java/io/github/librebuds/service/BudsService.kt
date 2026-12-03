@@ -267,12 +267,13 @@ class BudsService : Service() {
             controller.state.collect { state ->
                 planner.onState(state)
                 val prefs = AppPreferences(this@BudsService)
-                val justConnected = previous != null && previous != LinkState.CONNECTED && state.link == LinkState.CONNECTED
-                if (justConnected) {
+                val justOpening = (previous == null || previous == LinkState.DISCONNECTED) &&
+                    (state.link == LinkState.CONNECTING || state.link == LinkState.CONNECTED)
+                if (justOpening) {
                     val wantCard = prefs.popupEnabled && prefs.popupStyle == PopupStyle.CARD
                     val overlayOk = Settings.canDrawOverlays(this@BudsService)
                     val alreadyShowing = PopupPresenter.isCardOpen(state.profileId)
-                    event(this@BudsService, "connected: card wanted=$wantCard, overlay=$overlayOk, popup already shown=$alreadyShowing")
+                    event(this@BudsService, "opening (${state.link}): card wanted=$wantCard, overlay=$overlayOk, popup already shown=$alreadyShowing")
                     if (wantCard && overlayOk && !alreadyShowing) showConnectionCard(state)
                 }
                 val islandWanted = islandShouldShow(
@@ -308,7 +309,7 @@ class BudsService : Service() {
             title = state.name ?: getString(R.string.app_name),
             art = shape,
             batteries = state.battery.toUiBatteries(),
-            connected = true,
+            connected = state.link == LinkState.CONNECTED,
             profileId = state.profileId,
         )
         PopupPresenter.show(this, model, artFor(state.profileId, shape))

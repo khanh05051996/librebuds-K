@@ -424,7 +424,7 @@ class PopupWindow(
     }
 
     private companion object {
-        /** LibrePods' popup slides in and out in 500 ms. */
-        const val SLIDE_IN_MILLIS = 500L
+        /** Snappy slide-in/out duration for instant response on case open. */
+        const val SLIDE_IN_MILLIS = 280L
     }
 }
