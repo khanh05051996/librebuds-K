@@ -1,11 +1,13 @@
 // LibreBuds - Copyright (C) 2026 LibreBuds contributors - SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.librebuds.hyperos
 
+import android.app.AppOpsManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.PowerManager
+import android.os.Process
 import android.provider.Settings
 import androidx.core.net.toUri
 
@@ -30,6 +32,22 @@ object HyperOsSupport {
         val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return false
         return pm.isIgnoringBatteryOptimizations(context.packageName)
     }
+
+    /**
+     * Checks HyperOS "Display pop-up windows while running in the background" (MIUI AppOp 10021).
+     * Returns null if the hidden AppOp cannot be queried on this ROM/API level.
+     */
+    fun isBackgroundPopupAllowed(context: Context): Boolean? = runCatching {
+        val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager ?: return@runCatching null
+        val checkOpNoThrow = AppOpsManager::class.java.getMethod(
+            "checkOpNoThrow",
+            Int::class.javaPrimitiveType,
+            Int::class.javaPrimitiveType,
+            String::class.java
+        )
+        val mode = checkOpNoThrow.invoke(appOps, 10021, Process.myUid(), context.packageName) as Int
+        mode == AppOpsManager.MODE_ALLOWED
+    }.getOrNull()
 
     /** Opens HyperOS Autostart settings, falling back to App Info if unavailable. */
     fun openAutostartSettings(context: Context) {

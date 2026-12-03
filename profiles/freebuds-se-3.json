@@ -14,6 +14,53 @@
   "capabilities": {
     "battery": {
       "verified": null
+    },
+    "gestures": {
+      "verified": null,
+      "doubleTap": {
+        "inCall": true,
+        "options": {
+          "1": "pause",
+          "2": "next",
+          "7": "previous",
+          "0": "assistant",
+          "-1": "off"
+        },
+        "inCallOptions": {
+          "0": "answer",
+          "-1": "off"
+        }
+      },
+      "tripleTap": {
+        "options": {
+          "2": "next",
+          "7": "previous",
+          "-1": "off"
+        }
+      }
+    },
+    "equalizer": {
+      "verified": null,
+      "presets": {
+        "0": "default",
+        "1": "default",
+        "2": "bass",
+        "3": "treble",
+        "9": "voice"
+      },
+      "offered": [
+        1,
+        2,
+        3,
+        9
+      ],
+      "custom": true
+    },
+    "lowLatency": {
+      "verified": null
+    },
+    "findEarbuds": {
+      "verified": null
     }
   }
 }

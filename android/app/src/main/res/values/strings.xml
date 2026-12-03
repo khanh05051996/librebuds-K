@@ -231,6 +231,7 @@
     <string name="hyperos_autostart">Autostart</string>
     <string name="hyperos_autostart_description">Enable so LibreBuds wakes up when you open the case</string>
     <string name="hyperos_bg_popup">Background pop-up windows</string>
+    <string name="hyperos_bg_popup_allowed">Allowed</string>
     <string name="hyperos_bg_popup_description">Allow “Display pop-up windows while running in the background”</string>
     <string name="hyperos_battery">Battery</string>
     <string name="hyperos_battery_unrestricted">No restrictions</string>

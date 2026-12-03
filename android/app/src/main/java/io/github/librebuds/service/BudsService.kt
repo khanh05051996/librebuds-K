@@ -27,6 +27,7 @@ import androidx.core.content.IntentCompat
 import io.github.librebuds.LibreBudsApp
 import io.github.librebuds.MainActivity
 import io.github.librebuds.R
+import io.github.librebuds.beacon.BeaconScanner
 import io.github.librebuds.bt.AudioProfiles
 import io.github.librebuds.bt.BtWorker
 import io.github.librebuds.bt.CoalescedReader
@@ -125,6 +126,7 @@ class BudsService : Service() {
         // startForegroundService() must do so even if it is about to stop.
         if (!enterForeground(LibreBudsApp.from(this).controller.state.value)) return START_NOT_STICKY
         watchState()
+        BeaconScanner.ensureStarted(this)
         // A null intent is a restart by the system after it killed the process (START_STICKY).
         val preferred = intent?.getStringExtra(EXTRA_ADDRESS)
         event(this, "start (${if (intent == null) "restarted" else "requested"}${preferred?.let { ", for ${EventLog.maskMac(it)}" } ?: ""})")

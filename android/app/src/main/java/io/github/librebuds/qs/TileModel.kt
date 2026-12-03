@@ -17,7 +17,7 @@ fun tileModel(state: BudsState): TileModel {
         NoiseControlMode.OFF -> "Noise control off"
         NoiseControlMode.NOISE_CANCELLATION -> "Noise cancellation"
         NoiseControlMode.AWARENESS -> "Awareness"
-        null -> "LibreBuds"
+        null -> state.name ?: "LibreBuds"
     }
     return TileModel(active = true, label = label, subtitle = batterySummary(state.battery))
 }

@@ -7,9 +7,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.librebuds.BuildConfig
 import io.github.librebuds.R
 import io.github.librebuds.beacon.LastBeacon
@@ -121,7 +129,19 @@ fun SettingsScreen(
                 }
                 if (HyperOsSupport.isXiaomiHyperOs()) {
                     val context = LocalContext.current
-                    val batteryUnrestricted = HyperOsSupport.isBatteryUnrestricted(context)
+                    val lifecycleOwner = LocalLifecycleOwner.current
+                    var batteryUnrestricted by remember { mutableStateOf(HyperOsSupport.isBatteryUnrestricted(context)) }
+                    var bgPopupAllowed by remember { mutableStateOf(HyperOsSupport.isBackgroundPopupAllowed(context)) }
+                    DisposableEffect(lifecycleOwner) {
+                        val observer = LifecycleEventObserver { _, event ->
+                            if (event == Lifecycle.Event.ON_RESUME) {
+                                batteryUnrestricted = HyperOsSupport.isBatteryUnrestricted(context)
+                                bgPopupAllowed = HyperOsSupport.isBackgroundPopupAllowed(context)
+                            }
+                        }
+                        lifecycleOwner.lifecycle.addObserver(observer)
+                        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+                    }
                     StyledListItem(
                         name = stringResource(R.string.hyperos_autostart),
                         description = stringResource(R.string.hyperos_autostart_description),
@@ -130,7 +150,9 @@ fun SettingsScreen(
                     )
                     StyledListItem(
                         name = stringResource(R.string.hyperos_bg_popup),
-                        description = stringResource(R.string.hyperos_bg_popup_description),
+                        description = stringResource(
+                            if (bgPopupAllowed == true) R.string.hyperos_bg_popup_allowed else R.string.hyperos_bg_popup_description
+                        ),
                         orientation = ListItemOrientation.Vertical,
                         onClick = { HyperOsSupport.openBackgroundPopupSettings(context) }
                     )

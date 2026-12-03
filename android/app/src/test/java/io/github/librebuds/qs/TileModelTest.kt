@@ -37,4 +37,14 @@ class TileModelTest {
         assertEquals("LibreBuds", model.label)
         assertEquals("L -- · R -- · Case --", model.subtitle)
     }
+
+    @Test
+    fun connectedWithoutAncStateUsesDeviceNameWhenPresent() {
+        val state = BudsState(
+            link = LinkState.CONNECTED,
+            name = "FreeBuds SE 3",
+            battery = BatteryState(90, 95, 90, 80, false, false, false),
+        )
+        assertEquals(TileModel(active = true, label = "FreeBuds SE 3", subtitle = "L 95% · R 90% · Case 80%"), tileModel(state))
+    }
 }
