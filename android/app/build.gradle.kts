@@ -35,8 +35,8 @@ android {
         applicationId = "io.github.librebuds"
         minSdk = 33
         targetSdk = 37
-        versionCode = 33
-        versionName = "0.1.13"
+        versionCode = 34
+        versionName = "0.1.14"
         buildConfigField("String", "BUILD_COMMIT", "\"$buildCommit\"")
     }
 

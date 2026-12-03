@@ -239,12 +239,19 @@ class PopupWindow(
 
     private fun showAnimation(slot: FrameLayout, avdRes: Int, tinted: Boolean = true) {
         releasePlayer()
-        matchCardToVideo(if (tinted) null else 0xFF1C1C1E.toInt())
+        matchCardToVideo(null)
         slot.removeAllViews()
+        val radius = 20f * context.resources.displayMetrics.density
         val image = ImageView(context).apply {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             scaleType = ImageView.ScaleType.FIT_CENTER
             if (tinted) imageTintList = context.getColorStateList(R.color.popup_text)
+            clipToOutline = true
+            outlineProvider = object : android.view.ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: android.graphics.Outline) {
+                    outline.setRoundRect(0, 0, view.width, view.height, radius)
+                }
+            }
             setImageResource(avdRes)
         }
         slot.addView(image, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
@@ -334,18 +341,22 @@ class PopupWindow(
             append(level)
             setSpan(android.text.style.RelativeSizeSpan(1.35f), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            setSpan(android.text.style.ForegroundColorSpan(0xFF4A2338.toInt()), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             append("\n")
             val start = length
             append(label)
             setSpan(android.text.style.RelativeSizeSpan(0.8f), start, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             setSpan(
-                android.text.style.ForegroundColorSpan(context.getColor(R.color.popup_text_secondary)),
+                android.text.style.ForegroundColorSpan(0xFF9E6B84.toInt()),
                 start, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
             )
         }
         text.text = styled
         val charging = known && battery.status == BatteryStatus.CHARGING
-        text.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (charging) R.drawable.ic_charging else 0, 0)
+        val chargingDrawable = if (charging) {
+            context.getDrawable(R.drawable.ic_charging)?.mutate()?.apply { setTint(0xFFC94A7C.toInt()) }
+        } else null
+        text.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, chargingDrawable, null)
     }
 
     override fun close() {
