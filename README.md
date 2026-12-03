@@ -57,6 +57,7 @@
   - `v0.1.9`: Sửa lỗi mất dòng % pin khi xoay ngang màn hình (`values-land/dimens.xml`) và nâng cấp hiệu ứng trồi lên (slide-up + overshoot) cho ảnh sản phẩm trên Card.
   - `v0.1.10`: Thêm hiệu ứng xoay 3D (`rotationY`) và bay lơ lửng nhẹ kiểu iOS AirPods cho ảnh sản phẩm trên Card popup.
   - `v0.1.11`: Tăng tốc độ phản hồi popup (bật Card ngay từ `CONNECTING`, rút ngắn slide-in xuống `280ms`) và đưa BLE scan về `LOW_POWER` để tiết kiệm pin trên HyperOS.
+  - `v0.1.12`: Bỏ hiệu ứng lắc 3D, giữ ảnh sản phẩm tĩnh gọn gàng trên Card popup.
 
 ## 4. Tiến độ & Checklist khi có thiết bị thật
 - [x] Tạo profile `freebuds-se-3.json` & bộ vector/animation riêng màu Beige.
