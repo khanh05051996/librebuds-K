@@ -219,7 +219,7 @@ class PopupWindow(
     private fun showArt(art: PopupArt) {
         val slot = mView.findViewById<FrameLayout>(R.id.popup_art)
         val video = if (art.variant == ArtVariant.VIDEO) videoFor(art) else null
-        if (video != null) showVideo(slot, video, art.avdRes) else showAnimation(slot, art.avdRes)
+        if (video != null) showVideo(slot, video, art.avdRes) else showAnimation(slot, art.avdRes, art.tinted)
     }
 
     /** The clip matching the current light or dark mode. */
@@ -237,14 +237,14 @@ class PopupWindow(
         mView.findViewById<View>(R.id.popup_card).backgroundTintList = color?.let { ColorStateList.valueOf(it) }
     }
 
-    private fun showAnimation(slot: FrameLayout, avdRes: Int) {
+    private fun showAnimation(slot: FrameLayout, avdRes: Int, tinted: Boolean = true) {
         releasePlayer()
         matchCardToVideo(null)
         slot.removeAllViews()
         val image = ImageView(context).apply {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             scaleType = ImageView.ScaleType.FIT_CENTER
-            imageTintList = context.getColorStateList(R.color.popup_text)
+            if (tinted) imageTintList = context.getColorStateList(R.color.popup_text)
             setImageResource(avdRes)
         }
         slot.addView(image, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
@@ -325,7 +325,22 @@ class PopupWindow(
         val known = battery != null && battery.status != BatteryStatus.DISCONNECTED
         val level = if (known) context.getString(R.string.percent, battery.level) else context.getString(R.string.battery_unknown)
         val text = mView.findViewById<TextView>(viewId)
-        text.text = context.getString(R.string.popup_battery, context.getString(labelRes), level)
+        // Level big on top, the label small and dimmed below it.
+        val label = context.getString(labelRes)
+        val styled = android.text.SpannableStringBuilder().apply {
+            append(level)
+            setSpan(android.text.style.RelativeSizeSpan(1.35f), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            append("\n")
+            val start = length
+            append(label)
+            setSpan(android.text.style.RelativeSizeSpan(0.8f), start, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            setSpan(
+                android.text.style.ForegroundColorSpan(context.getColor(R.color.popup_text_secondary)),
+                start, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
+            )
+        }
+        text.text = styled
         val charging = known && battery.status == BatteryStatus.CHARGING
         text.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (charging) R.drawable.ic_charging else 0, 0)
     }

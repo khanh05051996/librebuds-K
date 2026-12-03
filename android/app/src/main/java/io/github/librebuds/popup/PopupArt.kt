@@ -10,7 +10,14 @@ enum class ArtVariant { VECTOR, VIDEO }
  * What the popup shows in its art slot. [avdRes] is always set so a clip that fails to play can
  * fall back to the drawing; the video resources are null for [ArtVariant.VECTOR].
  */
-data class PopupArt(val variant: ArtVariant, val avdRes: Int, val videoLight: Int?, val videoDark: Int?)
+data class PopupArt(
+    val variant: ArtVariant,
+    val avdRes: Int,
+    val videoLight: Int?,
+    val videoDark: Int?,
+    /** True: the drawing is monochrome and takes the card's text colour. False: it keeps its own colours. */
+    val tinted: Boolean = true,
+)
 
 private val animations = mapOf(
     "stem" to R.drawable.avd_stem_open,
@@ -24,12 +31,14 @@ private val animations = mapOf(
  * one, otherwise the vector drawing of its [profileId] or `art` [shape]. Unknown shapes get the generic drawing.
  */
 fun artFor(profileId: String, shape: String, videos: Map<String, Pair<Int, Int>> = PopupVideos.clips): PopupArt {
-    val avd = animations[profileId] ?: animations[shape] ?: animations.getValue("generic")
+    val own = animations[profileId]
+    val avd = own ?: animations[shape] ?: animations.getValue("generic")
     val clip = videos[profileId]
     return if (clip != null) {
         PopupArt(ArtVariant.VIDEO, avd, clip.first, clip.second)
     } else {
-        PopupArt(ArtVariant.VECTOR, avd, null, null)
+        // A model's own drawing is full colour; only the shape drawings are single-colour.
+        PopupArt(ArtVariant.VECTOR, avd, null, null, tinted = own == null)
     }
 }
 

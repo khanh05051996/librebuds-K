@@ -91,7 +91,11 @@ class BeaconReceiver : BroadcastReceiver() {
         )
         val pruned = CaseOpenings.prune(openings, now)
         if (CaseOpenings.worthSaving(before, pruned)) openingStore.save(pruned)
-        for (line in decisionLogLines(verdicts, lastLogged)) Log.i(TAG, line)
+        for (line in decisionLogLines(verdicts, lastLogged)) {
+            Log.i(TAG, line)
+            // Also in the diagnostics export, so a missing popup can be explained afterwards.
+            app.eventLog.record(TAG, line)
+        }
         val shows = mutableListOf<Pair<PopupModel, PopupArt>>()
         for (verdict in verdicts) {
             if (verdict.decision != PopupDecision.SHOW) continue

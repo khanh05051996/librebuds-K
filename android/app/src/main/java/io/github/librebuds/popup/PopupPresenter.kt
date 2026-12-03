@@ -141,7 +141,9 @@ object PopupPresenter {
         val overlayFailed = !shown && (action == PopupAction.Island || action == PopupAction.Card)
         val notified = action == PopupAction.Notification || overlayFailed && notificationsAllowed(context)
         if (notified) notify(context, model)
-        Log.i(TAG, "popup for ${model.title}: ${deliveryDescription(action, shown, notified)}")
+        val delivery = deliveryDescription(action, shown, notified)
+        Log.i(TAG, "popup for ${model.title}: $delivery")
+        runCatching { io.github.librebuds.LibreBudsApp.from(context).eventLog.record(TAG, "popup for ${model.title}: $delivery") }
     }
 
     /**
