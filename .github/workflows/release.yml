@@ -37,7 +37,35 @@ jobs:
         working-directory: android
         run: ./gradlew test
 
-      - name: Build Debug APK (installable without release keystore)
+      - name: Configure release signing
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/release.jks
+            cat <<EOF > android/keystore.properties
+          RELEASE_STORE_FILE=release.jks
+          RELEASE_STORE_PASSWORD=${KEYSTORE_PASSWORD}
+          RELEASE_KEY_ALIAS=${KEY_ALIAS}
+          RELEASE_KEY_PASSWORD=${KEY_PASSWORD}
+          EOF
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::KEYSTORE_BASE64 secret is not set. Falling back to ephemeral debug signing (cannot update in-place across CI runs)."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build signed Release APK
+        if: steps.signing.outputs.signed == 'true'
+        working-directory: android
+        run: ./gradlew :app:assembleRelease
+
+      - name: Build Debug APK (fallback)
+        if: steps.signing.outputs.signed != 'true'
         working-directory: android
         run: ./gradlew :app:assembleDebug
 
@@ -49,7 +77,11 @@ jobs:
             TAG="v0.1.0"
           fi
           APK_NAME="librebuds-${TAG}.apk"
-          cp android/app/build/outputs/apk/debug/app-debug.apk "${APK_NAME}"
+          if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk "${APK_NAME}"
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk "${APK_NAME}"
+          fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "apk=${APK_NAME}" >> "$GITHUB_OUTPUT"
 

@@ -42,7 +42,7 @@
 - Workflow `.github/workflows/release.yml` chạy trên `ubuntu-latest` (JDK 17, Android SDK có sẵn + `sdkmanager --licenses`):
   1. Kiểm tra `python3 tools/check_ui_import.py`.
   2. Chạy unit tests `./gradlew test`.
-  3. Build `./gradlew :app:assembleDebug` (có sẵn debug keystore để cài trực tiếp).
+  3. Nếu có đủ GitHub Secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`), giải mã keystore và build `./gradlew :app:assembleRelease` với chữ ký cố định (cập nhật đè không cần gỡ app); nếu chưa cấu hình secrets, fallback về `./gradlew :app:assembleDebug`.
   4. Tự động tạo **GitHub Release** và đính kèm file `librebuds-<tag>.apk` khi push tag `v*`.
 - **Lịch sử phiên bản**:
   - `v0.1.0`: Thêm profile FreeBuds SE 3 (Beige), artwork/animation riêng, tối ưu HyperOS 3 / Android 16 và workflow release.
