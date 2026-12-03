@@ -252,17 +252,36 @@ class PopupWindow(
         if (drawable is Animatable) {
             drawable.start()
         } else {
+            image.cameraDistance = 12000f * context.resources.displayMetrics.density
             image.alpha = 0f
-            image.scaleX = 0.85f
-            image.scaleY = 0.85f
-            image.translationY = 48f
+            image.scaleX = 0.82f
+            image.scaleY = 0.82f
+            image.translationY = 60f
             image.animate()
                 .alpha(1f)
                 .scaleX(1f)
                 .scaleY(1f)
                 .translationY(0f)
-                .setDuration(500L)
-                .setInterpolator(android.view.animation.OvershootInterpolator(0.8f))
+                .setDuration(450L)
+                .setInterpolator(DecelerateInterpolator(1.5f))
+                .withEndAction {
+                    if (!isOpen || isClosing) return@withEndAction
+                    // iOS AirPods-style gentle 3D tilt & levitation while the card is open.
+                    ObjectAnimator.ofFloat(image, View.ROTATION_Y, -16f, 16f).apply {
+                        duration = 2400L
+                        repeatCount = ObjectAnimator.INFINITE
+                        repeatMode = ObjectAnimator.REVERSE
+                        interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+                        start()
+                    }
+                    ObjectAnimator.ofFloat(image, View.TRANSLATION_Y, 0f, -10f).apply {
+                        duration = 1800L
+                        repeatCount = ObjectAnimator.INFINITE
+                        repeatMode = ObjectAnimator.REVERSE
+                        interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+                        start()
+                    }
+                }
                 .start()
         }
     }
