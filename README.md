@@ -48,6 +48,7 @@
   - `v0.1.0`: Thêm profile FreeBuds SE 3 (Beige), artwork/animation riêng, tối ưu HyperOS 3 / Android 16 và workflow release.
   - `v0.1.1`: Tự khôi phục BLE scan trong `BudsService`, kiểm tra live AppOp `10021`, mở rộng đầy đủ tính năng SE 3 và tối ưu QS Tile/Panel.
   - `v0.1.2`: Cấu hình ký APK cố định (release signing qua GitHub Actions Secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) để các bản cập nhật sau cài đè trực tiếp không cần gỡ app.
+  - `v0.1.3`: Hiển thị Card with animation khi tai nghe kết nối (nếu chọn `PopupStyle.CARD` và chưa có beacon popup trước đó) và ẩn icon thông báo nền trên thanh status bar (`IMPORTANCE_MIN`).
 
 ## 4. Tiến độ & Checklist khi có thiết bị thật
 - [x] Tạo profile `freebuds-se-3.json` & bộ vector/animation riêng màu Beige.

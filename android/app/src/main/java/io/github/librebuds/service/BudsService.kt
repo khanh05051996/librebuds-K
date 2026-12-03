@@ -44,7 +44,10 @@ import io.github.librebuds.overlay.IslandHost
 import io.github.librebuds.overlay.IslandWindow
 import io.github.librebuds.overlay.islandBatteryLevel
 import io.github.librebuds.overlay.islandShouldShow
+import io.github.librebuds.popup.PopupModel
 import io.github.librebuds.popup.PopupPresenter
+import io.github.librebuds.popup.PopupStyle
+import io.github.librebuds.popup.artFor
 import io.github.librebuds.state.AppPreferences
 import io.github.librebuds.state.BudsState
 import io.github.librebuds.state.LinkState
@@ -107,11 +110,13 @@ class BudsService : Service() {
     override fun onCreate() {
         super.onCreate()
         running = true
-        val channel = NotificationChannel(CHANNEL_ID, getString(R.string.notification_channel_connection), NotificationManager.IMPORTANCE_LOW).apply {
+        val nm = getSystemService(NotificationManager::class.java)
+        nm.deleteNotificationChannel("connection")
+        val channel = NotificationChannel(CHANNEL_ID, getString(R.string.notification_channel_connection), NotificationManager.IMPORTANCE_MIN).apply {
             description = getString(R.string.notification_channel_connection_description)
             setShowBadge(false)
         }
-        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        nm.createNotificationChannel(channel)
         val filter = IntentFilter().apply { WATCHED_ACTIONS.forEach(::addAction) }
         // Only the system sends these protected broadcasts; exported just makes sure they are delivered.
         registerReceiver(bluetoothReceiver, filter, Context.RECEIVER_EXPORTED)
@@ -261,10 +266,17 @@ class BudsService : Service() {
             var previous: LinkState? = null
             controller.state.collect { state ->
                 planner.onState(state)
+                val prefs = AppPreferences(this@BudsService)
+                val justConnected = previous != null && previous != LinkState.CONNECTED && state.link == LinkState.CONNECTED
+                if (justConnected && prefs.popupEnabled && prefs.popupStyle == PopupStyle.CARD &&
+                    Settings.canDrawOverlays(this@BudsService) && !PopupPresenter.isShowing(state.profileId)
+                ) {
+                    showConnectionCard(state)
+                }
                 val islandWanted = islandShouldShow(
                     previous = previous,
                     current = state.link,
-                    enabled = AppPreferences(this@BudsService).showIsland,
+                    enabled = prefs.showIsland,
                     canDrawOverlays = Settings.canDrawOverlays(this@BudsService),
                     popupShowing = PopupPresenter.isShowing(state.profileId),
                 )
@@ -286,6 +298,18 @@ class BudsService : Service() {
         planner.onLaunched(address)
         connectAddress = address
         connectJob = app.appScope.launch { app.controller.connect(address, name) }
+    }
+
+    private fun showConnectionCard(state: BudsState) {
+        val shape = LibreBudsApp.from(this).registry.profiles.firstOrNull { it.id == state.profileId }?.art ?: "generic"
+        val model = PopupModel(
+            title = state.name ?: getString(R.string.app_name),
+            art = shape,
+            batteries = state.battery.toUiBatteries(),
+            connected = true,
+            profileId = state.profileId,
+        )
+        PopupPresenter.show(this, model, artFor(state.profileId, shape))
     }
 
     /** Shows the connection island; runs on the main thread, where the state collector runs. */
@@ -357,13 +381,15 @@ class BudsService : Service() {
             .setOnlyAlertOnce(true)
             .setSilent(true)
             .setShowWhen(false)
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .build()
     }
 
     companion object {
         private const val TAG = "BudsService"
-        private const val CHANNEL_ID = "connection"
+        private const val CHANNEL_ID = "connection_silent"
         private const val NOTIFICATION_ID = 1
         private const val ACTION_START = "io.github.librebuds.action.START"
         private const val EXTRA_ADDRESS = "address"
