@@ -241,23 +241,25 @@ class PopupWindow(
         releasePlayer()
         matchCardToVideo(null)
         slot.removeAllViews()
-        val radius = 20f * context.resources.displayMetrics.density
         val image = ImageView(context).apply {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             scaleType = ImageView.ScaleType.FIT_CENTER
             if (tinted) imageTintList = context.getColorStateList(R.color.popup_text)
-            clipToOutline = true
-            outlineProvider = object : android.view.ViewOutlineProvider() {
-                override fun getOutline(view: View, outline: android.graphics.Outline) {
-                    outline.setRoundRect(0, 0, view.width, view.height, radius)
-                }
-            }
             setImageResource(avdRes)
         }
         slot.addView(image, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         val drawable = image.drawable
         if (drawable is Animatable) {
             drawable.start()
+        } else if (!tinted && drawable is android.graphics.drawable.BitmapDrawable) {
+            val bitmap = drawable.bitmap
+            if (bitmap != null && bitmap.width > 4 && bitmap.height > 4) {
+                val cornerColor = bitmap.getPixel(2, 2) or 0xFF000000.toInt()
+                val bg = mView.findViewById<View>(R.id.popup_card).background?.mutate()
+                if (bg is android.graphics.drawable.GradientDrawable) {
+                    bg.setColor(cornerColor)
+                }
+            }
         }
     }
 
