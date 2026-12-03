@@ -269,19 +269,20 @@ class BudsService : Service() {
                 val prefs = AppPreferences(this@BudsService)
                 val justOpening = (previous == null || previous == LinkState.DISCONNECTED) &&
                     (state.link == LinkState.CONNECTING || state.link == LinkState.CONNECTED)
+                val resolvedProfile = resolveProfile(state)
                 if (justOpening) {
                     val wantCard = prefs.popupEnabled && prefs.popupStyle == PopupStyle.CARD
                     val overlayOk = Settings.canDrawOverlays(this@BudsService)
-                    val alreadyShowing = PopupPresenter.isCardOpen(state.profileId)
+                    val alreadyShowing = PopupPresenter.isCardOpen(resolvedProfile.id)
                     event(this@BudsService, "opening (${state.link}): card wanted=$wantCard, overlay=$overlayOk, popup already shown=$alreadyShowing")
-                    if (wantCard && overlayOk && !alreadyShowing) showConnectionCard(state)
+                    if (wantCard && overlayOk && !alreadyShowing) showConnectionCard(state, resolvedProfile)
                 }
                 val islandWanted = islandShouldShow(
                     previous = previous,
                     current = state.link,
                     enabled = prefs.showIsland,
                     canDrawOverlays = Settings.canDrawOverlays(this@BudsService),
-                    popupShowing = PopupPresenter.isShowing(state.profileId),
+                    popupShowing = PopupPresenter.isShowing(resolvedProfile.id),
                 )
                 if (islandWanted) {
                     showIsland(state)
@@ -303,16 +304,22 @@ class BudsService : Service() {
         connectJob = app.appScope.launch { app.controller.connect(address, name) }
     }
 
-    private fun showConnectionCard(state: BudsState) {
-        val shape = LibreBudsApp.from(this).registry.profiles.firstOrNull { it.id == state.profileId }?.art ?: "generic"
+    private fun resolveProfile(state: BudsState): io.github.librebuds.protocol.profile.Profile {
+        val registry = LibreBudsApp.from(this).registry
+        return registry.profiles.firstOrNull { it.id == state.profileId && it.id != "generic" }
+            ?: state.name?.let { registry.match(btName = it) }
+            ?: io.github.librebuds.protocol.profile.ProfileRegistry.GENERIC
+    }
+
+    private fun showConnectionCard(state: BudsState, profile: io.github.librebuds.protocol.profile.Profile) {
         val model = PopupModel(
-            title = state.name ?: getString(R.string.app_name),
-            art = shape,
+            title = state.name ?: profile.name,
+            art = profile.art,
             batteries = state.battery.toUiBatteries(),
             connected = state.link == LinkState.CONNECTED,
-            profileId = state.profileId,
+            profileId = profile.id,
         )
-        PopupPresenter.show(this, model, artFor(state.profileId, shape))
+        PopupPresenter.show(this, model, artFor(profile.id, profile.art))
     }
 
     /** Shows the connection island; runs on the main thread, where the state collector runs. */
