@@ -1,3 +1,61 @@
+# LibreBuds-K (Key Notes)
+
+> **Bản fork tối ưu riêng cho Xiaomi 15T (Android 16 / HyperOS 3 Global) & Huawei FreeBuds SE 3 (màu Vàng kem / Beige).**
+
+## 1. Mục tiêu & Thiết bị mục tiêu
+- **Điện thoại**: Xiaomi 15T — Android 16, HyperOS 3 Global.
+- **Tai nghe**: Huawei FreeBuds SE 3 (màu **Vàng kem / Beige**).
+- **Mục tiêu**: Hỗ trợ đầy đủ FreeBuds SE 3 (pin, popup mở nắp, cử chỉ, EQ, độ trễ thấp, tìm tai nghe) và chạy nền ổn định, hiển thị chuẩn trên HyperOS 3 / Android 16.
+
+## 2. Các tính năng & tối ưu đã triển khai
+
+### Hỗ trợ Huawei FreeBuds SE 3 (`profiles/freebuds-se-3.json`)
+- Khớp thiết bị theo `btName`: `HUAWEI FreeBuds SE 3`, `FreeBuds SE 3`.
+- Khai báo đầy đủ nhóm tính năng (để `verified: null` — hiển thị nhãn *Experimental* để dò an toàn cho tới khi test trên tai nghe thật):
+  - **Pin**: Tai trái, tai phải, hộp sạc.
+  - **Cử chỉ cảm ứng (`gestures`)**: Chạm đúp (phát/tạm dừng, bài tiếp, bài trước, trợ lý, tắt; cuộc gọi: nhận/tắt), chạm ba (bài tiếp, bài trước, tắt).
+  - **Equalizer (`equalizer`)**: Các preset có sẵn (`Default`, `Bass`, `Treble`, `Voice`) và tối đa 3 Custom EQ 10-band.
+  - **Độ trễ thấp (`lowLatency`)** & **Tìm tai nghe (`findEarbuds`)**.
+
+### Hình minh họa & Animation riêng (màu Vàng kem / Beige)
+- Bộ vector tông **Vàng kem (Beige) + viền Champagne Gold**:
+  - `art_freebuds_se_3_closed.xml` & `avd_freebuds_se_3_open.xml` (animation mở nắp hộp sạc).
+  - `battery_bud_left_freebuds_se_3.xml`, `battery_bud_right_freebuds_se_3.xml`, `battery_case_freebuds_se_3.xml`.
+  - `thumb_buds_freebuds_se_3.xml` (dùng cho Island & danh sách thiết bị).
+- Đã tích hợp vào `ProductArt.kt`, `PopupArt.kt` và `QuickSettingsDialogActivity.kt`.
+
+### Quick Settings Tile & Panel
+- `TileModel.kt`: Hiển thị tên thiết bị (`FreeBuds SE 3`) trên Quick Settings Tile khi tai nghe không có ANC (kèm unit test trong `TileModelTest.kt`).
+- `QuickSettingsDialogActivity.kt`: Truyền `ui.state.profileId` vào `BatteryView` để hiển thị đúng bộ hình FreeBuds SE 3 Beige.
+
+### Tối ưu Xiaomi 15T (Android 16 / HyperOS 3 Global)
+- **Quyền đặc thù HyperOS (`HyperOsSupport.kt` & `SettingsScreen.kt`)**:
+  - Thêm lối tắt mở nhanh **Autostart**, **Background pop-up windows** (kiểm tra trực tiếp MIUI AppOp `10021`), và **Battery (No restrictions)** ngay trong Settings (chỉ hiện trên máy Xiaomi/Redmi/POCO).
+  - Tự động làm mới trạng thái quyền ngay khi quay lại app (`ON_RESUME`).
+- **Tự khôi phục BLE quét mở nắp (`BudsService.kt`)**:
+  - Gọi `BeaconScanner.ensureStarted(this)` mỗi khi `BudsService` khởi động/khởi động lại, giúp popup mở nắp không bị mất nếu HyperOS dọn tiến trình nền.
+- **Hiển thị chuẩn Android 16 (`IslandWindow.kt` & `PopupWindow.kt`)**:
+  - Chuyển sang `currentWindowMetrics`, bật `LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES`.
+  - Tự đẩy **Island** xuống dưới thanh trạng thái + camera đục lỗ và căn **Card Popup** gọn phía trên thanh điều hướng cử chỉ.
+
+## 3. CI/CD & Phát hành (GitHub Actions)
+- Workflow `.github/workflows/release.yml` chạy trên `ubuntu-latest` (JDK 17, Android SDK có sẵn + `sdkmanager --licenses`):
+  1. Kiểm tra `python3 tools/check_ui_import.py`.
+  2. Chạy unit tests `./gradlew test`.
+  3. Build `./gradlew :app:assembleDebug` (có sẵn debug keystore để cài trực tiếp).
+  4. Tự động tạo **GitHub Release** và đính kèm file `librebuds-<tag>.apk` khi push tag `v*`.
+- **Lịch sử phiên bản**:
+  - `v0.1.0`: Thêm profile FreeBuds SE 3 (Beige), artwork/animation riêng, tối ưu HyperOS 3 / Android 16 và workflow release.
+  - `v0.1.1`: Tự khôi phục BLE scan trong `BudsService`, kiểm tra live AppOp `10021`, mở rộng đầy đủ tính năng SE 3 và tối ưu QS Tile/Panel.
+
+## 4. Checklist khi có thiết bị thật (Next Steps)
+1. Tải APK mới nhất từ [Releases](https://github.com/khanh05051996/librebuds-K/releases) và cài lên Xiaomi 15T.
+2. Cấp đủ quyền trong Settings của app & HyperOS: **Autostart**, **Background pop-up windows**, **Battery → No restrictions**, **Display over other apps**, và **Companion Device**.
+3. Kết nối FreeBuds SE 3, mở nắp hộp và xuất **Diagnostics** (hoặc xem `Last beacon` trong Settings / log ADB) để lấy `modelId` (6 ký tự hex) và `productId` (4 ký tự) chính xác bổ sung vào `profiles/freebuds-se-3.json`.
+4. Kiểm thử từng tính năng (Pin, Cử chỉ, EQ, Low Latency, Find Earbuds) và cập nhật ngày `verified` trong `profiles/freebuds-se-3.json`.
+
+---
+
 <div align="center">
 
 <img src=".github/assets/icon.png" width="128" height="128" alt="LibreBuds icon" />
