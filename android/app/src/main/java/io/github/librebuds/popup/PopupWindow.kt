@@ -336,7 +336,7 @@ class PopupWindow(
     }
 
     private fun showBattery(viewId: Int, labelRes: Int, battery: Battery?) {
-        val known = battery != null && battery.status != BatteryStatus.DISCONNECTED
+        val known = battery != null && battery.status != BatteryStatus.DISCONNECTED && battery.level > 0
         val level = if (known) context.getString(R.string.percent, battery.level) else context.getString(R.string.battery_unknown)
         val text = mView.findViewById<TextView>(viewId)
         // Level big on top, the label small and dimmed below it.
